@@ -320,7 +320,7 @@ class InteractionsHTTPHandler(_BaseHTTPHandler):
         settle_on_terminal: bool = False,
         generation_owned_settlement: bool = False,
         persist_generation_attribution: bool = False,
-        litellm_metadata: dict[str, Any] | None = None,
+        litellm_metadata: dict[str, object] | None = None,
     ) -> SyncInteractionsAPIStreamingIterator:
         """Create a synchronous streaming iterator.
 
@@ -349,7 +349,7 @@ class InteractionsHTTPHandler(_BaseHTTPHandler):
         settle_on_terminal: bool = False,
         generation_owned_settlement: bool = False,
         persist_generation_attribution: bool = False,
-        litellm_metadata: dict[str, Any] | None = None,
+        litellm_metadata: dict[str, object] | None = None,
     ) -> InteractionsAPIStreamingIterator:
         """Create an asynchronous streaming iterator.
 
