@@ -2647,7 +2647,10 @@ def response_cost_calculator(
                         getattr(response_object, HIDDEN_PARAMS_ATTR),
                     )
                     provider_response_cost: Final = get_response_cost_from_hidden_params(hidden_params)
-                    if provider_response_cost is not None and not custom_pricing:
+                    # Infiknit: OpenRouter states what it charged, so configured prices are only the fallback.
+                    if provider_response_cost is not None and (
+                        not custom_pricing or custom_llm_provider == "openrouter"
+                    ):
                         return provider_response_cost
 
             fireworks_reported_cost: Final = (
