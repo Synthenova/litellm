@@ -555,7 +555,7 @@ class DBSpendUpdateWriter:
 
         async with prisma_client.tx() as transaction:
             inserted = await transaction.litellm_spendlogs.create_many(
-                data=[jsonify_object(payload)],
+                data=[jsonify_object(dict(conform_spend_log_columns(payload)))],
                 skip_duplicates=True,
             )
             if inserted == 0:
